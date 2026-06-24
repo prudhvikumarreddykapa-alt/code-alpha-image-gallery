@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Image Gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-blur"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Image Gallery</h1>
+        <p>
+            Explore beautiful images from nature, technology,
+            architecture, and travel. Add your own images and manage them
+            with ease.
+        </p>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <button class="add-btn" id="addImageBtn">
+            + Add Image
+        </button>
+
+        <div class="tabs">
+            <button
+                class="tab-btn active"
+                id="galleryTab">
+                Gallery
+            </button>
+
+            <button
+                class="tab-btn"
+                id="deletedTab">
+                Deleted
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <button
+            class="filter-btn active"
+            data-filter="all">
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="nature">
+            Nature
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="technology">
+            Technology
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="architecture">
+            Architecture
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="travel">
+            Travel
+        </button>
+    </div>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery"></section>
+
+    <!-- Deleted Gallery -->
+    <section
+        class="deleted-gallery hidden"
+        id="deletedGallery">
+    </section>
+
+    <!-- Lightbox -->
+    <div
+        class="lightbox"
+        id="lightbox">
+
+        <button class="close-btn">
+            ✕
+        </button>
+
+        <button class="nav-btn prev-btn">
+            ❮
+        </button>
+
+        <div class="lightbox-content">
+            <img
+                id="lightboxImage"
+                src=""
+                alt="Preview">
+
+            <h3 id="lightboxTitle"></h3>
+        </div>
+
+        <button class="nav-btn next-btn">
+            ❯
+        </button>
+    </div>
+
+    <!-- Add Image Modal -->
+    <div
+        class="modal"
+        id="addImageModal"
+        aria-hidden="true">
+
+        <div class="modal-content">
+
+            <button class="modal-close">
+                ✕
+            </button>
+
+            <h2>Add New Image</h2>
+
+            <form id="addImageForm">
+
+                <div class="form-group">
+                    <label for="imageTitle">
+                        Image Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="imageTitle"
+                        placeholder="Enter image title"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl">
+                        Image URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="imageUrl"
+                        placeholder="Enter image URL"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageCategory">
+                        Category
+                    </label>
+
+                    <select
+                        id="imageCategory"
+                        required>
+                        <option value="">
+                            Select Category
+                        </option>
+                        <option value="nature">
+                            Nature
+                        </option>
+                        <option value="technology">
+                            Technology
+                        </option>
+                        <option value="architecture">
+                            Architecture
+                        </option>
+                        <option value="travel">
+                            Travel
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+                    Add Image
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
